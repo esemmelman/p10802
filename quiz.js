@@ -56,27 +56,21 @@ function shuffle(items) {
   return shuffled;
 }
 
-function setChoicesOpen(blank, open) {
-  choiceBubble.classList.toggle("open", open);
-  blank.setAttribute("aria-expanded", String(open));
-}
-
 function updateSentenceAction() {
   const inSpanish = sentence.lang === "es";
-  sentence.setAttribute("role", inSpanish && !selectedAnswer ? "group" : "button");
   sentence.title = inSpanish ? "Show English" : "Show Spanish";
-  sentence.setAttribute("aria-label", sentence.textContent + " — " + sentence.title);
+  const text = inSpanish && !selectedAnswer
+    ? round[index][0].replace("___", "…")
+    : sentence.textContent;
+  sentence.setAttribute("aria-label", text + " — " + sentence.title);
 }
 
 function renderQuestion() {
   const [spanish, , ...options] = round[index];
   const [before, after] = spanish.split("___");
-  const blank = document.createElement("button");
+  const blank = document.createElement("span");
   blank.id = "blank";
-  blank.type = "button";
-  blank.setAttribute("aria-label", "Show answer choices");
-  blank.setAttribute("aria-controls", "choice-bubble");
-  setChoicesOpen(blank, false);
+  choiceBubble.classList.remove("answered");
 
   selectedAnswer = null;
   clearTimeout(resultTimer);
@@ -95,18 +89,12 @@ function renderQuestion() {
     return choice;
   }));
 
-  blank.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "touch") setChoicesOpen(blank, true);
-  });
-  blank.addEventListener("click", () => {
-    setChoicesOpen(blank, true);
-    choices.firstElementChild.focus({ preventScroll: true });
-  });
-  return blank;
+  return choices.firstElementChild;
 }
 
 async function submitAnswer(word, blank) {
   if (selectedAnswer) return;
+  if (sentence.lang === "en") toggleLanguage();
   const [, , answer] = round[index];
   const isCorrect = word === answer;
   if (isCorrect) correct++;
@@ -114,7 +102,7 @@ async function submitAnswer(word, blank) {
   selectedAnswer = document.createElement("span");
   selectedAnswer.className = "answer";
   selectedAnswer.textContent = word;
-  setChoicesOpen(blank, false);
+  choiceBubble.classList.add("answered");
   blank.replaceWith(selectedAnswer);
   result.textContent = isCorrect ? "Correct" : "Incorrect";
   result.className = isCorrect ? "correct" : "incorrect";
@@ -147,8 +135,6 @@ async function submitAnswer(word, blank) {
 
 function toggleLanguage() {
   if (sentence.lang === "es") {
-    const blank = spanishSentence.querySelector("#blank");
-    if (blank) setChoicesOpen(blank, false);
     sentence.lang = "en";
     sentence.textContent = round[index][1];
   } else {
@@ -165,15 +151,7 @@ function startRound() {
   return renderQuestion();
 }
 
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !choiceBubble.classList.contains("open")) return;
-  const blank = document.querySelector("#blank");
-  setChoicesOpen(blank, false);
-  blank.focus({ preventScroll: true });
-});
-sentence.addEventListener("click", (event) => {
-  if (!event.target.closest("#blank")) toggleLanguage();
-});
+sentence.addEventListener("click", toggleLanguage);
 sentence.addEventListener("keydown", (event) => {
   if (event.target !== sentence || !["Enter", " "].includes(event.key)) return;
   event.preventDefault();

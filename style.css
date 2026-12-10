@@ -22,8 +22,7 @@ p { margin: 0; }
   min-height: 4rem;
   margin-bottom: 1rem;
 }
-#choice-bubble { visibility: hidden; }
-#choice-bubble.open { visibility: visible; }
+#choice-bubble.answered { visibility: hidden; }
 #choices {
   display: flex;
   flex-wrap: wrap;
@@ -67,18 +66,10 @@ button:hover { background: #154333; }
 }
 #blank {
   display: inline-block;
-  min-width: 2.8em;
-  min-height: 1em;
-  padding: 0;
-  border: 0;
+  width: 2.8em;
   border-bottom: .095em solid currentColor;
-  border-radius: .1em;
-  background: #e1efe7;
   color: #205947;
-  font: inherit;
-  vertical-align: baseline;
 }
-#blank:hover { background: #cde5d8; }
 #sentence { cursor: pointer; border-radius: .3rem; }
 #sentence:hover { color: #205947; }
 .answer { text-decoration: underline; text-underline-offset: .13em; }
