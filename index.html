@@ -19,8 +19,10 @@
     </header>
     <section class="card" aria-label="Quiz question">
       <p id="instruction"></p>
-      <div id="choices" lang="es" aria-label="Answer choices" role="group" hidden></div>
       <p id="sentence" lang="es"></p>
+      <div id="choice-bubble" popover aria-label="Answer choices" role="group">
+        <div id="choices" lang="es"></div>
+      </div>
       <p id="translation" aria-live="polite" hidden></p>
       <button id="next" hidden>Next question</button>
     </section>

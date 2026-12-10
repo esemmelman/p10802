@@ -21,7 +21,42 @@ h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; }
 }
 p { margin: 0; }
 #instruction { font-size: clamp(1.35rem, 3vw, 2rem); color: #3f6154; }
-#choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
+#choice-bubble {
+  position: fixed;
+  inset: auto;
+  width: min(46rem, calc(100% - 1.5rem));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 2px solid #205947;
+  border-radius: 1rem;
+  background: #fffdf8;
+  box-shadow: 0 .6rem 1.6rem #18382e40;
+}
+#choice-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--tail);
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: .9rem;
+  height: .9rem;
+  border: solid #205947;
+  border-width: 0 2px 2px 0;
+  background: #fffdf8;
+  pointer-events: none;
+}
+#choice-bubble[data-side="below"]::after { top: 0; transform: translate(-50%, -50%) rotate(225deg); }
+#choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  max-height: var(--choice-height, none);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .7rem;
+}
+#choices button { overflow-wrap: anywhere; padding-inline: .35em; }
 button {
   font: inherit;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
@@ -80,4 +115,3 @@ dialog::backdrop { background: #13271fd1; }
 dialog[data-result="wrong"] { border-color: #993e25; }
 dialog h2 { margin: 0; font-size: clamp(2.5rem, 8vw, 5.5rem); }
 dialog p { margin: .45em 0 .85em; font-size: clamp(1.75rem, 5vw, 3rem); }
-@media (max-width: 36rem) { #choices { grid-template-columns: 1fr; } }

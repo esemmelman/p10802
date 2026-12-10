@@ -35,6 +35,7 @@ const questions = [
 const progress = document.querySelector("#progress");
 const score = document.querySelector("#score");
 const instruction = document.querySelector("#instruction");
+const choiceBubble = document.querySelector("#choice-bubble");
 const choices = document.querySelector("#choices");
 const sentence = document.querySelector("#sentence");
 const translation = document.querySelector("#translation");
@@ -57,6 +58,31 @@ function shuffle(items) {
   return shuffled;
 }
 
+function positionChoices() {
+  if (!choiceBubble.matches(":popover-open")) return;
+  const blank = document.querySelector("#blank").getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = document.documentElement.clientHeight;
+  const gap = 14;
+  const edge = 12;
+  const center = blank.left + blank.width / 2;
+  const width = choiceBubble.offsetWidth;
+  const left = Math.max(edge, Math.min(center - width / 2, viewportWidth - width - edge));
+  const above = blank.top - gap - edge;
+  const below = viewportHeight - blank.bottom - gap - edge;
+  const borderHeight = choiceBubble.offsetHeight - choices.offsetHeight;
+  const preferAbove = above >= choices.scrollHeight + borderHeight || above >= below;
+  const available = preferAbove ? above : below;
+
+  choiceBubble.style.setProperty("--choice-height", Math.max(0, available - borderHeight) + "px");
+  choiceBubble.style.setProperty("--tail", center - left + "px");
+  choiceBubble.dataset.side = preferAbove ? "above" : "below";
+  choiceBubble.style.left = left + "px";
+  choiceBubble.style.top = (preferAbove
+    ? blank.top - gap - choiceBubble.offsetHeight
+    : blank.bottom + gap) + "px";
+}
+
 function renderQuestion() {
   const [spanish, , ...options] = round[index];
   const [before, after] = spanish.split("___");
@@ -64,8 +90,7 @@ function renderQuestion() {
   blank.id = "blank";
   blank.type = "button";
   blank.setAttribute("aria-label", "Show answer choices");
-  blank.setAttribute("aria-controls", "choices");
-  blank.setAttribute("aria-expanded", "false");
+  blank.setAttribute("popovertarget", "choice-bubble");
 
   answered = false;
   progress.textContent = "Question " + (index + 1) + " of " + round.length;
@@ -79,7 +104,6 @@ function renderQuestion() {
   translation.hidden = true;
   translation.textContent = "";
   next.hidden = true;
-  choices.hidden = true;
   choices.replaceChildren(...shuffle(options).map((word) => {
     const choice = document.createElement("button");
     choice.type = "button";
@@ -88,12 +112,6 @@ function renderQuestion() {
     return choice;
   }));
 
-  blank.addEventListener("click", () => {
-    choices.hidden = false;
-    blank.setAttribute("aria-expanded", "true");
-    instruction.textContent = "Choose the word that completes the sentence.";
-    choices.firstElementChild.focus();
-  });
   return blank;
 }
 
@@ -107,8 +125,8 @@ function submitAnswer(word, blank) {
   const selected = document.createElement("span");
   selected.className = isCorrect ? "answer" : "answer wrong";
   selected.textContent = word;
+  choiceBubble.hidePopover();
   blank.replaceWith(selected);
-  choices.hidden = true;
   score.textContent = "Score " + correct + " / " + (index + 1);
   instruction.textContent = "Tap the sentence to reveal the English.";
   translation.textContent = english;
@@ -145,6 +163,13 @@ function startRound() {
   return renderQuestion();
 }
 
+choiceBubble.addEventListener("toggle", (event) => {
+  if (event.newState !== "open") return;
+  positionChoices();
+  choices.firstElementChild.focus({ preventScroll: true });
+});
+window.addEventListener("resize", positionChoices);
+window.addEventListener("scroll", positionChoices);
 sentence.addEventListener("click", revealEnglish);
 sentence.addEventListener("keydown", (event) => {
   if (event.target !== sentence || !["Enter", " "].includes(event.key)) return;
