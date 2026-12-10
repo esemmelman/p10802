@@ -37,9 +37,8 @@ const choices = document.querySelector("#choices");
 const sentence = document.querySelector("#sentence");
 const finalScore = document.querySelector("#final-score");
 const next = document.querySelector("#next");
-const feedback = document.querySelector("#feedback");
-const feedbackTitle = document.querySelector("#feedback-title");
-const feedbackDetail = document.querySelector("#feedback-detail");
+const result = document.querySelector("#result");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let round;
 let index;
@@ -71,6 +70,7 @@ function renderQuestion() {
   setChoicesOpen(blank, false);
 
   selectedAnswer = null;
+  result.replaceChildren();
   sentence.lang = "es";
   sentence.removeAttribute("role");
   sentence.removeAttribute("tabindex");
@@ -95,17 +95,35 @@ function renderQuestion() {
   return blank;
 }
 
-function submitAnswer(word, blank) {
+async function submitAnswer(word, blank) {
   if (selectedAnswer) return;
   const [, , answer] = round[index];
   const isCorrect = word === answer;
   if (isCorrect) correct++;
 
   selectedAnswer = document.createElement("span");
-  selectedAnswer.className = isCorrect ? "answer" : "answer wrong";
+  selectedAnswer.className = "answer";
   selectedAnswer.textContent = word;
   setChoicesOpen(blank, false);
   blank.replaceWith(selectedAnswer);
+
+  if (!isCorrect && !reducedMotion.matches) {
+    const flash = selectedAnswer.animate([
+      { color: "#a61b1b", offset: 0 },
+      { color: "#a61b1b", offset: 0.55 },
+      { color: "#18382e", offset: 0.551 },
+      { color: "#18382e", offset: 1 }
+    ], { duration: 420, iterations: 2 });
+    await flash.finished.catch(() => {});
+  }
+
+  selectedAnswer.textContent = answer;
+  selectedAnswer.classList.add("correct");
+  const spokenAnswer = document.createElement("span");
+  spokenAnswer.lang = "es";
+  spokenAnswer.textContent = answer;
+  result.replaceChildren(isCorrect ? "Correct. " : "Incorrect. Correct answer: ", spokenAnswer);
+
   sentence.setAttribute("role", "button");
   sentence.setAttribute("aria-label", sentence.textContent + " — Show English");
   sentence.title = "Show English";
@@ -118,20 +136,11 @@ function submitAnswer(word, blank) {
     finalScore.hidden = false;
   }
 
-  feedback.dataset.result = isCorrect ? "correct" : "wrong";
-  feedbackTitle.textContent = isCorrect ? "Correct!" : "Incorrect";
-  const answerText = document.createElement("strong");
-  answerText.lang = "es";
-  answerText.textContent = answer;
-  feedbackDetail.replaceChildren(
-    isCorrect ? "" : "Correct answer: ",
-    answerText
-  );
-  feedback.showModal();
+  sentence.focus({ preventScroll: true });
 }
 
 function toggleLanguage() {
-  if (!selectedAnswer || feedback.open) return;
+  if (!selectedAnswer?.classList.contains("correct")) return;
   const [spanish, english] = round[index];
   if (sentence.lang === "es") {
     sentence.lang = "en";
@@ -165,7 +174,6 @@ sentence.addEventListener("keydown", (event) => {
   event.preventDefault();
   toggleLanguage();
 });
-feedback.addEventListener("close", () => sentence.focus());
 next.addEventListener("click", () => {
   if (index === round.length - 1) {
     startRound().focus();

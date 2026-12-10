@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#18382e">
   <title>Spanish Fill-in-the-Blank</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="quiz.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="quiz.js?v=5" defer></script>
 </head>
 <body>
   <main>
@@ -15,16 +15,10 @@
         <div id="choices" lang="es"></div>
       </div>
       <p id="sentence" lang="es" aria-live="polite"></p>
+      <p id="result" class="visually-hidden" role="status"></p>
       <p id="final-score" hidden></p>
       <button id="next" hidden>Next question</button>
     </section>
   </main>
-  <dialog id="feedback" aria-labelledby="feedback-title" aria-describedby="feedback-detail">
-    <form method="dialog">
-      <h2 id="feedback-title"></h2>
-      <p id="feedback-detail"></p>
-      <button autofocus>Continue</button>
-    </form>
-  </dialog>
 </body>
 </html>
