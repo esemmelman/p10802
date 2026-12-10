@@ -44,7 +44,7 @@ const feedbackDetail = document.querySelector("#feedback-detail");
 let round;
 let index;
 let correct;
-let answered;
+let selectedAnswer;
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -70,7 +70,7 @@ function renderQuestion() {
   blank.setAttribute("aria-controls", "choice-bubble");
   setChoicesOpen(blank, false);
 
-  answered = false;
+  selectedAnswer = null;
   sentence.lang = "es";
   sentence.removeAttribute("role");
   sentence.removeAttribute("tabindex");
@@ -96,17 +96,16 @@ function renderQuestion() {
 }
 
 function submitAnswer(word, blank) {
-  if (answered) return;
-  answered = true;
+  if (selectedAnswer) return;
   const [, , answer] = round[index];
   const isCorrect = word === answer;
   if (isCorrect) correct++;
 
-  const selected = document.createElement("span");
-  selected.className = isCorrect ? "answer" : "answer wrong";
-  selected.textContent = word;
+  selectedAnswer = document.createElement("span");
+  selectedAnswer.className = isCorrect ? "answer" : "answer wrong";
+  selectedAnswer.textContent = word;
   setChoicesOpen(blank, false);
-  blank.replaceWith(selected);
+  blank.replaceWith(selectedAnswer);
   sentence.setAttribute("role", "button");
   sentence.setAttribute("aria-label", sentence.textContent + " — Show English");
   sentence.title = "Show English";
@@ -131,14 +130,20 @@ function submitAnswer(word, blank) {
   feedback.showModal();
 }
 
-function revealEnglish() {
-  if (!answered || feedback.open || sentence.lang === "en") return;
-  sentence.lang = "en";
-  sentence.removeAttribute("role");
-  sentence.removeAttribute("aria-label");
-  sentence.removeAttribute("title");
-  sentence.tabIndex = -1;
-  sentence.textContent = round[index][1];
+function toggleLanguage() {
+  if (!selectedAnswer || feedback.open) return;
+  const [spanish, english] = round[index];
+  if (sentence.lang === "es") {
+    sentence.lang = "en";
+    sentence.textContent = english;
+    sentence.title = "Show Spanish";
+  } else {
+    const [before, after] = spanish.split("___");
+    sentence.lang = "es";
+    sentence.replaceChildren(before, selectedAnswer, after);
+    sentence.title = "Show English";
+  }
+  sentence.setAttribute("aria-label", sentence.textContent + " — " + sentence.title);
 }
 
 function startRound() {
@@ -154,11 +159,11 @@ document.addEventListener("keydown", (event) => {
   setChoicesOpen(blank, false);
   blank.focus({ preventScroll: true });
 });
-sentence.addEventListener("click", revealEnglish);
+sentence.addEventListener("click", toggleLanguage);
 sentence.addEventListener("keydown", (event) => {
   if (event.target !== sentence || !["Enter", " "].includes(event.key)) return;
   event.preventDefault();
-  revealEnglish();
+  toggleLanguage();
 });
 feedback.addEventListener("close", () => sentence.focus());
 next.addEventListener("click", () => {
