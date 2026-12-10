@@ -44,6 +44,7 @@ let round;
 let index;
 let correct;
 let selectedAnswer;
+let resultTimer;
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -70,7 +71,8 @@ function renderQuestion() {
   setChoicesOpen(blank, false);
 
   selectedAnswer = null;
-  result.replaceChildren();
+  clearTimeout(resultTimer);
+  result.textContent = "";
   sentence.lang = "es";
   sentence.removeAttribute("role");
   sentence.removeAttribute("tabindex");
@@ -108,6 +110,9 @@ async function submitAnswer(word, blank) {
   selectedAnswer.textContent = word;
   setChoicesOpen(blank, false);
   blank.replaceWith(selectedAnswer);
+  result.textContent = isCorrect ? "Correct" : "Incorrect";
+  result.className = isCorrect ? "correct" : "incorrect";
+  resultTimer = setTimeout(() => { result.textContent = ""; }, 3000);
 
   if (!isCorrect && !reducedMotion.matches) {
     const flash = selectedAnswer.animate([
@@ -121,10 +126,6 @@ async function submitAnswer(word, blank) {
 
   selectedAnswer.textContent = answer;
   selectedAnswer.classList.add("correct");
-  const spokenAnswer = document.createElement("span");
-  spokenAnswer.lang = "es";
-  spokenAnswer.textContent = answer;
-  result.replaceChildren(isCorrect ? "Correct. " : "Incorrect. Correct answer: ", spokenAnswer);
 
   sentence.setAttribute("role", "button");
   sentence.setAttribute("aria-label", sentence.textContent + " — Show English");

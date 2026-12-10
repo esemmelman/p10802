@@ -17,10 +17,12 @@ main { max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
   box-shadow: 0 .5rem #dce4d8;
 }
 p { margin: 0; }
-#choice-bubble {
-  visibility: hidden;
+.choice-area {
+  position: relative;
+  min-height: 4rem;
   margin-bottom: 1rem;
 }
+#choice-bubble { visibility: hidden; }
 #choice-bubble.open { visibility: visible; }
 #choices {
   display: flex;
@@ -29,6 +31,7 @@ p { margin: 0; }
   gap: .25rem clamp(.6rem, 2vw, 2rem);
 }
 #choices button {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
   max-width: 100%;
   min-height: 2.75rem;
   padding: .25em .18em;
@@ -81,11 +84,15 @@ button:hover { background: #154333; }
 .answer { text-decoration: underline; text-underline-offset: .13em; }
 .answer.correct { color: #064723; background: #dcecdf; }
 #final-score { margin-bottom: 1rem; font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 750; }
-.visually-hidden {
+#result {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 850;
+  line-height: 1;
+  color: #064723;
 }
+#result.incorrect { color: #a61b1b; }
