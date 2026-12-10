@@ -87,10 +87,12 @@ function renderQuestion() {
     return choice;
   }));
 
+  blank.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") setChoicesOpen(blank, true);
+  });
   blank.addEventListener("click", () => {
-    const open = !choiceBubble.classList.contains("open");
-    setChoicesOpen(blank, open);
-    if (open) choices.firstElementChild.focus({ preventScroll: true });
+    setChoicesOpen(blank, true);
+    choices.firstElementChild.focus({ preventScroll: true });
   });
   return blank;
 }
