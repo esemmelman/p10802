@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18382e">
+  <title>Spanish Fill-in-the-Blank</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Spanish Fill-in-the-Blank</h1>
+      <div class="stats" aria-live="polite">
+        <span id="progress"></span>
+        <span id="score"></span>
+      </div>
+    </header>
+    <section class="card" aria-label="Quiz question">
+      <p id="instruction"></p>
+      <div id="choices" lang="es" aria-label="Answer choices" role="group" hidden></div>
+      <p id="sentence" lang="es"></p>
+      <p id="translation" aria-live="polite" hidden></p>
+      <button id="next" hidden>Next question</button>
+    </section>
+  </main>
+  <dialog id="feedback" aria-labelledby="feedback-title" aria-describedby="feedback-detail">
+    <form method="dialog">
+      <h2 id="feedback-title"></h2>
+      <p id="feedback-detail"></p>
+      <button autofocus>Continue</button>
+    </form>
+  </dialog>
+</body>
+</html>
