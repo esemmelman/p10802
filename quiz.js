@@ -35,6 +35,7 @@ const questions = [
 const choiceBubble = document.querySelector("#choice-bubble");
 const choices = document.querySelector("#choices");
 const sentence = document.querySelector("#sentence");
+const spanishSentence = document.createElement("span");
 const finalScore = document.querySelector("#final-score");
 const next = document.querySelector("#next");
 const result = document.querySelector("#result");
@@ -60,6 +61,13 @@ function setChoicesOpen(blank, open) {
   blank.setAttribute("aria-expanded", String(open));
 }
 
+function updateSentenceAction() {
+  const inSpanish = sentence.lang === "es";
+  sentence.setAttribute("role", inSpanish && !selectedAnswer ? "group" : "button");
+  sentence.title = inSpanish ? "Show English" : "Show Spanish";
+  sentence.setAttribute("aria-label", sentence.textContent + " — " + sentence.title);
+}
+
 function renderQuestion() {
   const [spanish, , ...options] = round[index];
   const [before, after] = spanish.split("___");
@@ -74,11 +82,9 @@ function renderQuestion() {
   clearTimeout(resultTimer);
   result.textContent = "";
   sentence.lang = "es";
-  sentence.removeAttribute("role");
-  sentence.removeAttribute("tabindex");
-  sentence.removeAttribute("aria-label");
-  sentence.removeAttribute("title");
-  sentence.replaceChildren(before, blank, after);
+  spanishSentence.replaceChildren(before, blank, after);
+  sentence.replaceChildren(spanishSentence);
+  updateSentenceAction();
   finalScore.hidden = true;
   next.hidden = true;
   choices.replaceChildren(...shuffle(options).map((word) => {
@@ -127,10 +133,7 @@ async function submitAnswer(word, blank) {
   selectedAnswer.textContent = answer;
   selectedAnswer.classList.add("correct");
 
-  sentence.setAttribute("role", "button");
-  sentence.setAttribute("aria-label", sentence.textContent + " — Show English");
-  sentence.title = "Show English";
-  sentence.tabIndex = 0;
+  updateSentenceAction();
   const lastQuestion = index === round.length - 1;
   next.hidden = false;
   next.textContent = lastQuestion ? "Play again" : "Next question";
@@ -143,19 +146,16 @@ async function submitAnswer(word, blank) {
 }
 
 function toggleLanguage() {
-  if (!selectedAnswer?.classList.contains("correct")) return;
-  const [spanish, english] = round[index];
   if (sentence.lang === "es") {
+    const blank = spanishSentence.querySelector("#blank");
+    if (blank) setChoicesOpen(blank, false);
     sentence.lang = "en";
-    sentence.textContent = english;
-    sentence.title = "Show Spanish";
+    sentence.textContent = round[index][1];
   } else {
-    const [before, after] = spanish.split("___");
     sentence.lang = "es";
-    sentence.replaceChildren(before, selectedAnswer, after);
-    sentence.title = "Show English";
+    sentence.replaceChildren(spanishSentence);
   }
-  sentence.setAttribute("aria-label", sentence.textContent + " — " + sentence.title);
+  updateSentenceAction();
 }
 
 function startRound() {
@@ -171,7 +171,9 @@ document.addEventListener("keydown", (event) => {
   setChoicesOpen(blank, false);
   blank.focus({ preventScroll: true });
 });
-sentence.addEventListener("click", toggleLanguage);
+sentence.addEventListener("click", (event) => {
+  if (!event.target.closest("#blank")) toggleLanguage();
+});
 sentence.addEventListener("keydown", (event) => {
   if (event.target !== sentence || !["Enter", " "].includes(event.key)) return;
   event.preventDefault();

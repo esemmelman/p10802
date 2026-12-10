@@ -79,8 +79,8 @@ button:hover { background: #154333; }
   vertical-align: baseline;
 }
 #blank:hover { background: #cde5d8; }
-#sentence[role="button"] { cursor: pointer; border-radius: .3rem; }
-#sentence[role="button"]:hover { color: #205947; }
+#sentence { cursor: pointer; border-radius: .3rem; }
+#sentence:hover { color: #205947; }
 .answer { text-decoration: underline; text-underline-offset: .13em; }
 .answer.correct { color: #064723; background: #dcecdf; }
 #final-score { margin-bottom: 1rem; font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 750; }
