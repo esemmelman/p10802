@@ -1,44 +1,41 @@
 // Each set lists the correct answer first, followed by three p10801 choices.
 const questions = [
-  ["La taza está hecha de ___.", "The cup is made of ceramic.", "cerámica", "danza", "melodía", "pintura"],
-  ["En el parque hay una ___ de piedra con forma de caballo.", "In the park there is a stone sculpture shaped like a horse.", "escultura", "pintura", "paleta", "reseña"],
-  ["Los niños pintan un ___ enorme en la pared de la escuela.", "The children paint a huge mural on the school wall.", "mural", "micrófono", "tambor", "poema"],
-  ["María se pinta a sí misma. Hace un ___.", "María paints herself. She makes a self-portrait.", "autorretrato", "mural", "poema", "gesto"],
-  ["El cuadro muestra solo frutas sobre una mesa. Es una ___.", "The painting shows only fruit on a table. It is a still life.", "naturaleza muerta", "reseña", "danza", "melodía"],
-  ["En la ___, el pintor mezcla los colores antes de pintar.", "On the palette, the painter mixes the colors before painting.", "paleta", "entrada", "letra", "escultura"],
+  ["Mi taza es de ___.", "My cup is made of ceramic.", "cerámica", "danza", "melodía", "pintura"],
+  ["Hay una ___ de piedra en el parque.", "There is a stone sculpture in the park.", "escultura", "pintura", "paleta", "reseña"],
+  ["Pintamos un ___ en la pared.", "We paint a mural on the wall.", "mural", "micrófono", "tambor", "poema"],
+  ["María pinta su propia cara en un ___.", "María paints her own face in a self-portrait.", "autorretrato", "mural", "poema", "gesto"],
+  ["La pintura de frutas sobre la mesa es una ___.", "The painting of fruit on the table is a still life.", "naturaleza muerta", "reseña", "danza", "melodía"],
+  ["Mezclo los colores en la ___.", "I mix the colors on the palette.", "paleta", "entrada", "letra", "escultura"],
   ["Marta moja el ___ en pintura azul.", "Marta dips the brush in blue paint.", "pincel", "poema", "tambor", "micrófono"],
-  ["Ana escribe versos. Es una ___.", "Ana writes verses. She is a poet.", "poeta", "escultora", "paleta", "reseña"],
-  ["El cuadro no muestra personas ni cosas. Solo tiene líneas y colores. Es ___.", "The painting shows no people or objects. It has only lines and colors. It is abstract.", "abstracto", "sentado", "parado", "famoso"],
-  ["En el dibujo, las montañas están muy lejos, en el ___.", "In the drawing, the mountains are far away, in the background.", "fondo", "primer plano", "escenario", "taller"],
-  ["En la foto, mi perro está muy cerca de la cámara, en el ___.", "In the photo, my dog is very close to the camera, in the foreground.", "primer plano", "fondo", "escenario", "taller"],
+  ["Ana escribe poemas. Es una ___.", "Ana writes poems. She is a poet.", "poeta", "escultora", "paleta", "reseña"],
+  ["El cuadro solo tiene líneas y colores. Es ___.", "The painting has only lines and colors. It is abstract.", "abstracto", "sentado", "parado", "famoso"],
+  ["En la foto, las montañas se ven lejos, en el ___.", "In the photo, the mountains look far away, in the background.", "fondo", "primer plano", "escenario", "taller"],
+  ["Mi perro se ve cerca en la foto, en el ___.", "My dog looks close in the photo, in the foreground.", "primer plano", "fondo", "escenario", "taller"],
   ["Cien años son un ___.", "One hundred years make a century.", "siglo", "paso", "ritmo", "tema"],
-  ["El libro habla de la amistad. La amistad es el ___.", "The book is about friendship. Friendship is the subject.", "tema", "siglo", "aplauso", "compás"],
-  ["Al final del show, todos baten las manos. Oigo el ___.", "At the end of the show, everyone claps. I hear the applause.", "aplauso", "poema", "gesto", "tema"],
-  ["Para entrar al concierto, compro una ___.", "To get into the concert, I buy a ticket.", "entrada", "paleta", "reseña", "melodía"],
-  ["La cantante sube al ___ para cantar frente al público.", "The singer goes up on the stage to sing in front of the audience.", "escenario", "fondo", "taller", "siglo"],
-  ["La cantante canta con un ___ para que todos la oigan.", "The singer sings into a microphone so everyone can hear her.", "micrófono", "pincel", "poema", "retrato"],
+  ["El ___ del libro es la amistad.", "The subject of the book is friendship.", "tema", "siglo", "aplauso", "compás"],
+  ["Todos aplauden. Oigo el ___.", "Everyone claps. I hear the applause.", "aplauso", "poema", "gesto", "tema"],
+  ["Compro una ___ para el concierto.", "I buy a ticket for the concert.", "entrada", "paleta", "reseña", "melodía"],
+  ["La cantante sube al ___ para cantar.", "The singer goes up on the stage to sing.", "escenario", "fondo", "taller", "siglo"],
+  ["Uso un ___ para cantar más fuerte.", "I use a microphone to sing louder.", "micrófono", "pincel", "poema", "retrato"],
   ["Luis está ___ en una silla.", "Luis is seated in a chair.", "sentado", "parado", "abstracto", "clásico"],
   ["Leo un ___ de cuatro versos.", "I read a four-line poem.", "poema", "mural", "retrato", "gesto"],
-  ["El escultor hace sus esculturas en su ___, donde guarda sus herramientas.", "The sculptor makes his sculptures in his workshop, where he keeps his tools.", "taller", "escenario", "fondo", "primer plano"],
+  ["El escultor trabaja en su ___.", "The sculptor works in his workshop.", "taller", "escenario", "fondo", "primer plano"],
   ["Nos gusta la ___ y bailamos todos los días.", "We like dance and we dance every day.", "danza", "cerámica", "pintura", "escultura"],
-  ["Sé la ___ de la canción. Puedo cantar todas las palabras.", "I know the lyrics to the song. I can sing all the words.", "letra", "melodía", "danza", "reseña"],
+  ["Las palabras de la canción son la ___.", "The words of the song are the lyrics.", "letra", "melodía", "danza", "reseña"],
   ["Silbo la ___ de la canción.", "I whistle the melody of the song.", "melodía", "letra", "reseña", "danza"],
   ["El músico golpea el ___ con dos palos.", "The musician hits the drum with two sticks.", "tambor", "micrófono", "pincel", "mural"],
-  ["La música sale de la ___ cuando soplo en ella.", "Music comes out of the trumpet when I blow into it.", "trompeta", "paleta", "pintura", "escultura"],
-  ["Sara va a ___ en una obra de teatro. Tiene el papel de la reina.", "Sara is going to act in a play. She plays the queen.", "actuar", "exagerar", "pararse", "volverse"],
+  ["Soplo para tocar la ___.", "I blow to play the trumpet.", "trompeta", "paleta", "pintura", "escultura"],
+  ["Sara va a ___ en una obra de teatro.", "Sara is going to act in a play.", "actuar", "exagerar", "pararse", "volverse"],
   ["Hay dos perros, pero Pablo dice que hay cien. Le gusta ___.", "There are two dogs, but Pablo says there are a hundred. He likes to exaggerate.", "exagerar", "actuar", "pararse", "inspirar"],
-  ["Para decir adiós sin hablar, hago un ___ con la mano.", "To say goodbye without speaking, I make a gesture with my hand.", "gesto", "poema", "retrato", "tema"],
-  ["Pinté la cara de mi abuelo. Es un ___ de él.", "I painted my grandfather’s face. It is a portrait of him.", "retrato", "autorretrato", "tambor", "poema"],
-  ["Quiero ___ mi nuevo dibujo a mis amigos para que lo vean.", "I want to show my new drawing to my friends so they can see it.", "mostrar", "exagerar", "pararse", "volverse"]
+  ["Digo adiós con un ___ de la mano.", "I say goodbye with a hand gesture.", "gesto", "poema", "retrato", "tema"],
+  ["Pinto un ___ de mi abuelo.", "I paint a portrait of my grandfather.", "retrato", "autorretrato", "tambor", "poema"],
+  ["Quiero ___ mi dibujo a mis amigos.", "I want to show my drawing to my friends.", "mostrar", "exagerar", "pararse", "volverse"]
 ];
 
-const progress = document.querySelector("#progress");
-const score = document.querySelector("#score");
-const instruction = document.querySelector("#instruction");
 const choiceBubble = document.querySelector("#choice-bubble");
 const choices = document.querySelector("#choices");
 const sentence = document.querySelector("#sentence");
-const translation = document.querySelector("#translation");
+const finalScore = document.querySelector("#final-score");
 const next = document.querySelector("#next");
 const feedback = document.querySelector("#feedback");
 const feedbackTitle = document.querySelector("#feedback-title");
@@ -58,29 +55,9 @@ function shuffle(items) {
   return shuffled;
 }
 
-function positionChoices() {
-  if (!choiceBubble.matches(":popover-open")) return;
-  const blank = document.querySelector("#blank").getBoundingClientRect();
-  const viewportWidth = document.documentElement.clientWidth;
-  const viewportHeight = document.documentElement.clientHeight;
-  const gap = 14;
-  const edge = 12;
-  const center = blank.left + blank.width / 2;
-  const width = choiceBubble.offsetWidth;
-  const left = Math.max(edge, Math.min(center - width / 2, viewportWidth - width - edge));
-  const above = blank.top - gap - edge;
-  const below = viewportHeight - blank.bottom - gap - edge;
-  const borderHeight = choiceBubble.offsetHeight - choices.offsetHeight;
-  const preferAbove = above >= choices.scrollHeight + borderHeight || above >= below;
-  const available = preferAbove ? above : below;
-
-  choiceBubble.style.setProperty("--choice-height", Math.max(0, available - borderHeight) + "px");
-  choiceBubble.style.setProperty("--tail", center - left + "px");
-  choiceBubble.dataset.side = preferAbove ? "above" : "below";
-  choiceBubble.style.left = left + "px";
-  choiceBubble.style.top = (preferAbove
-    ? blank.top - gap - choiceBubble.offsetHeight
-    : blank.bottom + gap) + "px";
+function setChoicesOpen(blank, open) {
+  choiceBubble.classList.toggle("open", open);
+  blank.setAttribute("aria-expanded", String(open));
 }
 
 function renderQuestion() {
@@ -90,19 +67,17 @@ function renderQuestion() {
   blank.id = "blank";
   blank.type = "button";
   blank.setAttribute("aria-label", "Show answer choices");
-  blank.setAttribute("popovertarget", "choice-bubble");
+  blank.setAttribute("aria-controls", "choice-bubble");
+  setChoicesOpen(blank, false);
 
   answered = false;
-  progress.textContent = "Question " + (index + 1) + " of " + round.length;
-  score.textContent = "Score " + correct + " / " + index;
-  instruction.textContent = "Tap the blank to see four choices.";
+  sentence.lang = "es";
   sentence.removeAttribute("role");
   sentence.removeAttribute("tabindex");
-  sentence.removeAttribute("aria-controls");
-  sentence.removeAttribute("aria-expanded");
+  sentence.removeAttribute("aria-label");
+  sentence.removeAttribute("title");
   sentence.replaceChildren(before, blank, after);
-  translation.hidden = true;
-  translation.textContent = "";
+  finalScore.hidden = true;
   next.hidden = true;
   choices.replaceChildren(...shuffle(options).map((word) => {
     const choice = document.createElement("button");
@@ -112,30 +87,37 @@ function renderQuestion() {
     return choice;
   }));
 
+  blank.addEventListener("click", () => {
+    const open = !choiceBubble.classList.contains("open");
+    setChoicesOpen(blank, open);
+    if (open) choices.firstElementChild.focus({ preventScroll: true });
+  });
   return blank;
 }
 
 function submitAnswer(word, blank) {
   if (answered) return;
   answered = true;
-  const [, english, answer] = round[index];
+  const [, , answer] = round[index];
   const isCorrect = word === answer;
   if (isCorrect) correct++;
 
   const selected = document.createElement("span");
   selected.className = isCorrect ? "answer" : "answer wrong";
   selected.textContent = word;
-  choiceBubble.hidePopover();
+  setChoicesOpen(blank, false);
   blank.replaceWith(selected);
-  score.textContent = "Score " + correct + " / " + (index + 1);
-  instruction.textContent = "Tap the sentence to reveal the English.";
-  translation.textContent = english;
   sentence.setAttribute("role", "button");
+  sentence.setAttribute("aria-label", sentence.textContent + " — Show English");
+  sentence.title = "Show English";
   sentence.tabIndex = 0;
-  sentence.setAttribute("aria-controls", "translation");
-  sentence.setAttribute("aria-expanded", "false");
+  const lastQuestion = index === round.length - 1;
   next.hidden = false;
-  next.textContent = index === round.length - 1 ? "Play again" : "Next question";
+  next.textContent = lastQuestion ? "Play again" : "Next question";
+  if (lastQuestion) {
+    finalScore.textContent = correct + " of " + round.length + " correct";
+    finalScore.hidden = false;
+  }
 
   feedback.dataset.result = isCorrect ? "correct" : "wrong";
   feedbackTitle.textContent = isCorrect ? "Correct!" : "Incorrect";
@@ -150,10 +132,13 @@ function submitAnswer(word, blank) {
 }
 
 function revealEnglish() {
-  if (!answered || feedback.open) return;
-  translation.hidden = false;
-  sentence.setAttribute("aria-expanded", "true");
-  instruction.textContent = "English translation shown below.";
+  if (!answered || feedback.open || sentence.lang === "en") return;
+  sentence.lang = "en";
+  sentence.removeAttribute("role");
+  sentence.removeAttribute("aria-label");
+  sentence.removeAttribute("title");
+  sentence.tabIndex = -1;
+  sentence.textContent = round[index][1];
 }
 
 function startRound() {
@@ -163,13 +148,12 @@ function startRound() {
   return renderQuestion();
 }
 
-choiceBubble.addEventListener("toggle", (event) => {
-  if (event.newState !== "open") return;
-  positionChoices();
-  choices.firstElementChild.focus({ preventScroll: true });
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !choiceBubble.classList.contains("open")) return;
+  const blank = document.querySelector("#blank");
+  setChoicesOpen(blank, false);
+  blank.focus({ preventScroll: true });
 });
-window.addEventListener("resize", positionChoices);
-window.addEventListener("scroll", positionChoices);
 sentence.addEventListener("click", revealEnglish);
 sentence.addEventListener("keydown", (event) => {
   if (event.target !== sentence || !["Enter", " "].includes(event.key)) return;

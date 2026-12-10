@@ -9,10 +9,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; }
 main { max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
-h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; }
-.stats { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; }
 .card {
-  margin-top: 1.5rem;
   padding: clamp(1rem, 4vw, 3rem);
   border: 2px solid #c6d6cb;
   border-radius: 1.5rem;
@@ -20,24 +17,21 @@ h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; }
   box-shadow: 0 .5rem #dce4d8;
 }
 p { margin: 0; }
-#instruction { font-size: clamp(1.35rem, 3vw, 2rem); color: #3f6154; }
 #choice-bubble {
-  position: fixed;
-  inset: auto;
-  width: min(46rem, calc(100% - 1.5rem));
-  margin: 0;
-  padding: 0;
-  overflow: visible;
+  position: relative;
+  visibility: hidden;
+  margin-bottom: 1rem;
   border: 2px solid #205947;
   border-radius: 1rem;
   background: #fffdf8;
   box-shadow: 0 .6rem 1.6rem #18382e40;
 }
+#choice-bubble.open { visibility: visible; }
 #choice-bubble::after {
   content: "";
   position: absolute;
   top: 100%;
-  left: var(--tail);
+  left: 50%;
   transform: translate(-50%, -50%) rotate(45deg);
   width: .9rem;
   height: .9rem;
@@ -46,14 +40,10 @@ p { margin: 0; }
   background: #fffdf8;
   pointer-events: none;
 }
-#choice-bubble[data-side="below"]::after { top: 0; transform: translate(-50%, -50%) rotate(225deg); }
 #choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .6rem;
-  max-height: var(--choice-height, none);
-  overflow: auto;
-  overscroll-behavior: contain;
   padding: .7rem;
 }
 #choices button { overflow-wrap: anywhere; padding-inline: .35em; }
@@ -95,13 +85,7 @@ button:hover { background: #154333; }
 #sentence[role="button"]:hover { color: #205947; }
 .answer { text-decoration: underline; text-underline-offset: .13em; }
 .answer.wrong { color: #993e25; }
-#translation {
-  margin: 0 0 1.4rem;
-  padding: .65em .8em;
-  border-radius: .5rem;
-  background: #e1efe7;
-  font-size: clamp(1.75rem, 4.5vw, 3rem);
-}
+#final-score { margin-bottom: 1rem; font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 750; }
 dialog {
   width: min(42rem, calc(100% - 2rem));
   border: 3px solid #205947;

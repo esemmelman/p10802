@@ -5,25 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#18382e">
   <title>Spanish Fill-in-the-Blank</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="quiz.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="quiz.js?v=3" defer></script>
 </head>
 <body>
   <main>
-    <header>
-      <h1>Spanish Fill-in-the-Blank</h1>
-      <div class="stats" aria-live="polite">
-        <span id="progress"></span>
-        <span id="score"></span>
-      </div>
-    </header>
     <section class="card" aria-label="Quiz question">
-      <p id="instruction"></p>
-      <p id="sentence" lang="es"></p>
-      <div id="choice-bubble" popover aria-label="Answer choices" role="group">
+      <div id="choice-bubble" aria-label="Answer choices" role="group">
         <div id="choices" lang="es"></div>
       </div>
-      <p id="translation" aria-live="polite" hidden></p>
+      <p id="sentence" lang="es" aria-live="polite"></p>
+      <p id="final-score" hidden></p>
       <button id="next" hidden>Next question</button>
     </section>
   </main>
