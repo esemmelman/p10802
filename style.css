@@ -70,8 +70,16 @@ button:hover { background: #154333; }
   border-bottom: .095em solid currentColor;
   color: #205947;
 }
-#sentence { cursor: pointer; border-radius: .3rem; }
-#sentence:hover { color: #205947; }
+.translated-word {
+  display: inline-grid;
+  max-width: 100%;
+  vertical-align: bottom;
+  cursor: help;
+}
+.translated-word > span { grid-area: 1 / 1; }
+.translated-word .gloss { visibility: hidden; }
+.translated-word:is(:hover, :focus-visible) .original { visibility: hidden; }
+.translated-word:is(:hover, :focus-visible) .gloss { visibility: visible; }
 .answer { text-decoration: underline; text-underline-offset: .13em; }
 .answer.correct { color: #064723; background: #dcecdf; }
 #final-score { margin-bottom: 1rem; font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 750; }
